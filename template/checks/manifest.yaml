@@ -1,0 +1,25 @@
+# checks/manifest.yaml — authoritative commands per package, read by ./checks/run-all.
+#
+# Every entry here is run by the harness, never reported by a model. A migration must
+# never appear in this file: the runner would execute it, which is the privileged
+# operation the access model exists to prevent.
+#
+#   fast    under ~60s, no network, no database, no device. Runs after every step.
+#   slow    everything else. Runs at the milestone boundary.
+#   manual  the owner runs it and records the result.
+#
+# Uncomment and fill for your packages. Leave a package out until it has a check that
+# you have seen fail at least once.
+#
+# packages:
+#   backend:
+#     fast: [npm run typecheck, npm run test]
+#     slow: [npm run build]
+#   mobile:
+#     fast: [npx tsc --noEmit]
+#     slow: [npx expo export --platform ios]
+#   db:
+#     manual: ["migrate up from empty", "migrate up from current"]
+
+# shortcut: no parser and no runner are shipped yet, upgrade when the first real project
+#           needs this read
