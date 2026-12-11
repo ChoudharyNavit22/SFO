@@ -1528,6 +1528,36 @@ License: **MIT**, added 2026-12-11 as `LICENSE` (copyright Navit Choudhary, 2026
 the provenance — everything borrowed here is MIT. Change the holder or year if this ships
 under a company name.
 
+## `--tool` and capability recommendations (2026-12-11)
+
+User asked whether `init.sh` should let the user pick their tool (Claude, DSH, Cursor,
+Antigravity) and then pick a model per role, with recommendations but free will.
+
+Split the question, answered differently:
+
+**Tool: yes, as a pointer, not a wizard.** `--tool claude|cursor|dsh|codex|antigravity|other`
+writes a three-line pointer file for the two tools that need one (`CLAUDE.md`,
+`.cursor/rules/sfo.mdc`); the rest read `AGENTS.md` natively. The contract is unchanged — only
+where it has to be announced changes. Written as real files under `template/pointers/` so
+they are inspectable before running, and skipped when they already exist like everything
+else.
+
+**Model picker: no.** A model id is the one value in this repo that cannot be verified from
+here, and a baked-in default is a plausible wrong value that then gets hashed — exactly the
+failure that justified dropping package detection. Instead:
+
+- `init.sh` writes no model names at all;
+- `AGENTS.md` §1 now carries `<strongest reasoning>` / `<cheap and obedient>` /
+  `<fastest>` placeholders, plus a short recommendation per role **by capability** rather
+  than by product, since capability wording survives version churn and product names do not;
+- an unfilled slot is treated as "a decision not yet made", which is visible, unlike a
+  guessed default.
+
+Self-test grew from 4 to 8 checks: default writes no pointer, `claude` writes `CLAUDE.md`,
+`cursor` writes the rule file, `dsh` writes neither, plus a rejection test for an unknown
+`--tool` value. Also added **KI-5**: skill discovery directories differ per host, so a
+canonical `.agents/skills/` may be invisible to a host that reads `.claude/skills/`.
+
 ## Discarded ideas
 
 _(none yet)_

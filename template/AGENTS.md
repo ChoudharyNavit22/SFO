@@ -22,12 +22,25 @@ and this file is pure overhead.
 
 | Role | Model | Owns | May not |
 |---|---|---|---|
-| **architect** | `deepseek-v4-pro` | design, decision ledger, plan, cards, **all acceptance checks** | write product code, read secrets, apply a migration |
-| **mid** | `deepseek-v4.1-flash` | one card, end to end | amend a `D#`, edit a check, declare done |
-| **junior** | `glm-5.3-flash` | one small independent task, read-mostly | write to a package, make a decision |
-| **verifier** | `deepseek-v4-pro` | review of a diff it did not write | edit code |
+| **architect** | `<strongest reasoning>` | design, decision ledger, plan, cards, **all acceptance checks** | write product code, read secrets, apply a migration |
+| **mid** | `<cheap and obedient>` | one card, end to end | amend a `D#`, edit a check, declare done |
+| **junior** | `<fastest>` | one small independent task, read-mostly | write to a package, make a decision |
+| **verifier** | `<strongest reasoning>` | review of a diff it did not write | edit code |
 
-Model IDs are named here and nowhere else.
+Model names are set here and nowhere else. An unfilled slot is a decision not yet made.
+
+Recommendations, by capability rather than by product name, because names age badly:
+
+- **architect** and **verifier** — your strongest reasoning model. Each looks at something
+  once and at scale: the whole repo at design time, one diff at review time. This is where
+  judgement gets bought, and it is the only place worth paying for.
+- **mid** — the cheapest model that reliably follows a one-line directive and runs a check
+  without help. Almost all the volume is here, so this is the only real cost lever.
+- **junior** — the fastest. Optimise for latency, not depth: its answer is worthless if it
+  arrives after the builder needed it.
+
+**One model for all four is fine.** What must be separated is the *session*, not the
+model — never let one session both author a check and satisfy it.
 
 ## 2. Authority
 

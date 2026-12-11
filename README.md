@@ -135,6 +135,24 @@ cd /path/to/your-new-project
 It prints the plan first. `--apply` writes. It never overwrites an existing file, and if
 the directory already has a `docs/` or a `checks/` it asks before doing anything.
 
+### Which `--tool`?
+
+The contract is `AGENTS.md` at the repo root, and most agents read it there directly. Two
+need a pointer file, and `--tool` writes it:
+
+| `--tool` | Adds | Why |
+|---|---|---|
+| `claude` | `CLAUDE.md` | Claude Code looks for `CLAUDE.md`; the file says "read `AGENTS.md`" |
+| `cursor` | `.cursor/rules/sfo.mdc` | Cursor reads rules from its own directory |
+| `dsh`, `codex`, `antigravity`, `other` | nothing | `AGENTS.md` at the root is read natively |
+
+If your tool's convention has moved since this was written, delete the pointer and put the
+same three lines wherever it now looks. That is cheaper than trusting a table.
+
+It also never writes a model name. Those are yours to choose, and `AGENTS.md` §1 carries a
+recommendation per role by *capability* rather than product — "strongest reasoning" ages
+better than a version number.
+
 Then, by hand, six steps:
 
 1. **Fill `AGENTS.md` §10.** Your packages, your package manager, your database, and how
@@ -231,7 +249,7 @@ plan a milestone. Retrofitting all of it at once mostly produces documents nobod
   That's why every card lists explicit escalation triggers instead of relying on the
   model's self-awareness.
 
-These are tracked as `KI-1`…`KI-4` in `template/docs/known-issues.md`. A register that
+These are tracked as `KI-1`…`KI-5` in `template/docs/known-issues.md`. A register that
 holds its own author's shortcomings is the point of having one.
 
 ---

@@ -1,0 +1,11 @@
+---
+description: Project contract — read AGENTS.md before working in this repository
+globs:
+alwaysApply: true
+---
+
+The project contract for this repository is **AGENTS.md**. Read it before doing anything. It
+says who may decide what and how work is accepted.
+
+Skills live in `.agents/skills/`. If Cursor does not read that directory, point its rule or
+skill discovery at it rather than maintaining two copies.
